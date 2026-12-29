@@ -17,7 +17,12 @@ students = [
     {"id": 1, "name": "Abhishek"},
     {"id": 2, "name": "Rahul"}
 ]
-@app.route('/login',methods=['GET', 'POST']) def login(): if request.method =="POST": username = request.form.get('username') return f"welcome {username}!" return ''' <form method="POST"> <input name="username" placeholder="Username"> <button type="submit">Login</button> </form>'''
+@app.route('/login',methods=['GET', 'POST']) 
+def login(): 
+    if request.method =="POST": 
+        username = request.form.get('username') 
+        return f"welcome {username}!" 
+    return ''' <form method="POST"> <input name="username" placeholder="Username"> <button type="submit">Login</button> </form>'''
 @app.route('/api/students')
 def get_students():
     return jsonify(students)
